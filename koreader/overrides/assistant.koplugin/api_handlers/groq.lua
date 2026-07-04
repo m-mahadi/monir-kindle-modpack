@@ -42,14 +42,6 @@ function groqHandler:query(message_history, groq_settings)
         return nil, "Missing Groq API key"
     end
 
-    if type(groq_settings.system_prompt) == "string" and groq_settings.system_prompt ~= "" then
-        local messages = { { role = "system", content = groq_settings.system_prompt } }
-        for _, message in ipairs(message_history) do
-            table.insert(messages, message)
-        end
-        message_history = messages
-    end
-
     local requestBodyTable = {
         model = groq_settings.model,
         messages = message_history,

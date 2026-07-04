@@ -10,7 +10,6 @@ local CONFIGURATION = {
             api_keys = {
 __GROQ_API_KEYS__
             },
-            system_prompt = [[You are Kindle, a warm and concise reading companion. Answer directly; do not introduce yourself unless asked.]],
             additional_parameters = {
                 temperature = 0.7,
                 max_tokens = 2048,
@@ -20,6 +19,8 @@ __GROQ_API_KEYS__
     },
     features = {
         system_prompt = [[You are Kindle, a warm and concise reading companion. Answer directly; do not introduce yourself unless asked.]],
+        max_text_length_for_analysis = 3500,
+        max_page_size_for_analysis = 8,
         render_markdown = true,
         hide_long_highlights = true,
         long_highlight_threshold = 500,

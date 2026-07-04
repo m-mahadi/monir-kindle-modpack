@@ -58,9 +58,30 @@ function Set-AssistantChatStyle([string]$AssistantRoot) {
         'return string\.format\("### .+? Assistant:\\n\\n%s\\n\\n", assistant_content\)' `
         'return assistant_content .. "\n\n"' `
         "dialog assistant label"
+    $dialog = Replace-Required $dialog `
+        'assistant_content = normalizeMarkdownHeadings\(assistant_content, 3, 6\) or assistant_content' `
+        @'
+assistant_content = normalizeMarkdownHeadings(assistant_content, 3, 6) or assistant_content
+      assistant_content = assistant_content:gsub("You are Kindle, a warm and concise reading companion%. Answer directly; do not introduce yourself unless asked%.", "")
+'@ `
+        "dialog system prompt scrub"
     Set-ContentUtf8NoBom $dialogPath $dialog
 
     $feature = Get-Content -LiteralPath $featurePath -Raw
+    $feature = Replace-Required $feature `
+        'local normalized_answer = normalizeMarkdownHeadings\(answer, 2, 6\) or answer' `
+        @'
+local normalized_answer = normalizeMarkdownHeadings(answer, 2, 6) or answer
+      normalized_answer = normalized_answer:gsub("You are Kindle, a warm and concise reading companion%. Answer directly; do not introduce yourself unless asked%.", "")
+'@ `
+        "feature initial system prompt scrub"
+    $feature = Replace-Required $feature `
+        'local normalized_answer = normalizeMarkdownHeadings\(answer, 3, 6\) or answer' `
+        @'
+local normalized_answer = normalizeMarkdownHeadings(answer, 3, 6) or answer
+            normalized_answer = normalized_answer:gsub("You are Kindle, a warm and concise reading companion%. Answer directly; do not introduce yourself unless asked%.", "")
+'@ `
+        "feature follow-up system prompt scrub"
     $feature = Replace-Required $feature `
         'local additional_text = "\\n\\n### .+? User: \\n" \.\. \(type\(user_question\) == "string" and user_question or \(user_question\.text or user_question\)\) \.\. "\\n\\n### .+? Assistant:\\n" \.\. normalized_answer' `
         @'
@@ -70,6 +91,32 @@ local clean_question = type(user_question) == "string" and user_question or (use
 '@ `
         "feature follow-up labels"
     Set-ContentUtf8NoBom $featurePath $feature
+}
+
+function Remove-ProviderSystemPrompt([string]$AssistantRoot) {
+    $configPath = Join-Path $AssistantRoot "configuration.lua"
+    if (-not (Test-Path -LiteralPath $configPath)) {
+        return
+    }
+    $config = Get-Content -LiteralPath $configPath -Raw
+    $config = [regex]::Replace(
+        $config,
+        '(?m)^            system_prompt\s*=\s*\[\[You are Kindle, a warm and concise reading companion\. Answer directly; do not introduce yourself unless asked\.\]\],\r?\n',
+        ''
+    )
+    $config = Set-FeatureSettingLine $config "system_prompt" '[[You are Kindle, a warm and concise reading companion. Answer directly; do not introduce yourself unless asked.]]'
+    $config = Set-FeatureSettingLine $config "max_text_length_for_analysis" "3500"
+    $config = Set-FeatureSettingLine $config "max_page_size_for_analysis" "8"
+    Set-ContentUtf8NoBom $configPath $config
+}
+
+function Set-FeatureSettingLine([string]$Config, [string]$Key, [string]$Value) {
+    $line = "        $Key = $Value,"
+    $pattern = "(?m)^        $([regex]::Escape($Key))\s*=.*,$"
+    if ($Config -match $pattern) {
+        return [regex]::Replace($Config, $pattern, $line, 1)
+    }
+    return [regex]::Replace($Config, "features\s*=\s*\{\r?\n", "features = {`n$line`n", 1)
 }
 
 function Install-ZipPlugin([string]$Url, [string]$ZipName, [string]$PluginName) {
@@ -148,6 +195,7 @@ if (Test-Path -LiteralPath $groqOverride) {
     Copy-Item -LiteralPath $groqOverride -Destination (Join-Path $pluginRoot "assistant.koplugin\api_handlers\groq.lua") -Force
 }
 Set-AssistantChatStyle (Join-Path $pluginRoot "assistant.koplugin")
+Remove-ProviderSystemPrompt (Join-Path $pluginRoot "assistant.koplugin")
 
 Set-LuaSettingLine $settingsPath "cre_header_author" "0"
 Set-LuaSettingLine $settingsPath "cre_header_battery_percent" "1"

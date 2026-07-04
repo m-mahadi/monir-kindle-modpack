@@ -105,3 +105,10 @@ Why: gives the AI reader a little identity without making it introduce itself ev
 ## Chat Display Cleanup
 
 Patched the Assistant display text so Ask Kindle AI no longer shows raw `User:` / `Assistant:` transcript headings. User messages are shown as a simple quoted prompt, followed by the answer, which feels more like a normal chatbot.
+
+The Groq provider no longer adds a duplicate provider-level system prompt. The hidden personality prompt stays in Assistant's normal `features.system_prompt`, and the viewer strips that exact instruction if a model ever echoes it.
+
+Book context is capped to avoid burning Groq limits:
+
+- `max_text_length_for_analysis = 3500`
+- `max_page_size_for_analysis = 8`
