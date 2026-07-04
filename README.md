@@ -16,7 +16,7 @@ This repo does not mirror jailbreak binaries, books, API keys, or copyrighted im
 - Game: KOReader `sudoku.koplugin` v1.3.0 installed.
 - Custom: `monirmode.koplugin`, cleaner reader header/footer settings, and a centered off-screen image.
 - Shortcuts: `Monir Mode > Ask Kindle AI` and `Monir Mode > Sudoku`.
-- KUAL launcher: `KUAL > Monir Apps > Ask Kindle AI` and `KUAL > Monir Apps > Sudoku`.
+- KUAL launcher: `KUAL > Monir Apps > Ask Kindle AI`, `Snake`, `Tic Tac Toe`, and `Sudoku`.
 
 ## Fast Reapply
 

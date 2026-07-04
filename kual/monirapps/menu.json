@@ -13,14 +13,28 @@
                 },
                 {
                     "name": "Sudoku",
-                    "priority": 2,
+                    "priority": 4,
                     "action": "./bin/sudoku.sh",
                     "status": false,
                     "internal": "status Opening Sudoku"
                 },
                 {
-                    "name": "KOReader Shelf",
+                    "name": "Snake",
+                    "priority": 2,
+                    "action": "./bin/snake.sh",
+                    "status": false,
+                    "internal": "status Opening Snake"
+                },
+                {
+                    "name": "Tic Tac Toe",
                     "priority": 3,
+                    "action": "./bin/tictactoe.sh",
+                    "status": false,
+                    "internal": "status Opening Tic Tac Toe"
+                },
+                {
+                    "name": "KOReader Shelf",
+                    "priority": 5,
                     "action": "/mnt/us/koreader/koreader.sh",
                     "params": "--kual --asap",
                     "status": false,
@@ -30,4 +44,3 @@
         }
     ]
 }
-

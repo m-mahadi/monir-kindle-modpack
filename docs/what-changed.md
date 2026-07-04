@@ -55,6 +55,8 @@ Why: the default KOReader menus are powerful but annoying. This gives one obviou
 Added a KUAL extension:
 
 - `KUAL > Monir Apps > Ask Kindle AI`
+- `KUAL > Monir Apps > Snake`
+- `KUAL > Monir Apps > Tic Tac Toe`
 - `KUAL > Monir Apps > Sudoku`
 - `KUAL > Monir Apps > KOReader Shelf`
 
@@ -97,7 +99,7 @@ Why: Groq keys can hit rate or quota limits. Rotating per request is simpler and
 Added a short system prompt:
 
 ```text
-You are Kindle. Begin with "Hello, I am Kindle." Be warm, curious, concise, and reader-focused.
+You are Kindle, a warm and concise reading companion. Answer directly; do not introduce yourself unless asked.
 ```
 
-Why: gives the AI reader a little identity without making it annoying.
+Why: gives the AI reader a little identity without making it introduce itself every answer.

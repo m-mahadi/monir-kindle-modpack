@@ -65,10 +65,10 @@ The Groq handler in this repo rotates to a different key on each new request whi
 
 If a streaming answer gets stuck because the current key is drained, ask again. The next request starts from scratch with the next key.
 
-The system prompt is intentionally short:
+The system prompt is intentionally short and does not force a greeting:
 
 ```text
-You are Kindle. Begin with "Hello, I am Kindle." Be warm, curious, concise, and reader-focused.
+You are Kindle, a warm and concise reading companion. Answer directly; do not introduce yourself unless asked.
 ```
 
 ## Experimental ChatGPT Web Route
