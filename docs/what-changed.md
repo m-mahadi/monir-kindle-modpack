@@ -101,3 +101,7 @@ You are Kindle, a warm and concise reading companion. Answer directly; do not in
 ```
 
 Why: gives the AI reader a little identity without making it introduce itself every answer.
+
+## Chat Display Cleanup
+
+Patched the Assistant display text so Ask Kindle AI no longer shows raw `User:` / `Assistant:` transcript headings. User messages are shown as a simple quoted prompt, followed by the answer, which feels more like a normal chatbot.

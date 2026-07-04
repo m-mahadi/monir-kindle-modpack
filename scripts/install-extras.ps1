@@ -33,6 +33,45 @@ function Set-LuaSettingLine([string]$Path, [string]$Key, [string]$Value) {
     Set-Content -LiteralPath $Path -Value $text -Encoding UTF8
 }
 
+function Set-ContentUtf8NoBom([string]$Path, [string]$Value) {
+    $encoding = [System.Text.UTF8Encoding]::new($false)
+    [System.IO.File]::WriteAllText($Path, $Value, $encoding)
+}
+
+function Replace-Required([string]$Text, [string]$Pattern, [string]$Replacement, [string]$Label) {
+    if ($Text -notmatch $Pattern) {
+        throw "Could not patch Assistant chat style: $Label"
+    }
+    return [regex]::Replace($Text, $Pattern, $Replacement, 1)
+}
+
+function Set-AssistantChatStyle([string]$AssistantRoot) {
+    $dialogPath = Join-Path $AssistantRoot "assistant_dialog.lua"
+    $featurePath = Join-Path $AssistantRoot "assistant_featuredialog.lua"
+
+    $dialog = Get-Content -LiteralPath $dialogPath -Raw
+    $dialog = Replace-Required $dialog `
+        'return "### .+? User: " \.\. user_message' `
+        'return "> " .. user_message:gsub("\n", "\n> ") .. "\n\n"' `
+        "dialog user label"
+    $dialog = Replace-Required $dialog `
+        'return string\.format\("### .+? Assistant:\\n\\n%s\\n\\n", assistant_content\)' `
+        'return assistant_content .. "\n\n"' `
+        "dialog assistant label"
+    Set-ContentUtf8NoBom $dialogPath $dialog
+
+    $feature = Get-Content -LiteralPath $featurePath -Raw
+    $feature = Replace-Required $feature `
+        'local additional_text = "\\n\\n### .+? User: \\n" \.\. \(type\(user_question\) == "string" and user_question or \(user_question\.text or user_question\)\) \.\. "\\n\\n### .+? Assistant:\\n" \.\. normalized_answer' `
+        @'
+local clean_question = type(user_question) == "string" and user_question or (user_question.text or user_question)
+            local quoted_question = "> " .. tostring(clean_question or ""):gsub("\n", "\n> ")
+            local additional_text = "\n\n" .. quoted_question .. "\n\n" .. normalized_answer
+'@ `
+        "feature follow-up labels"
+    Set-ContentUtf8NoBom $featurePath $feature
+}
+
 function Install-ZipPlugin([string]$Url, [string]$ZipName, [string]$PluginName) {
     $tmpRoot = Join-Path ([IO.Path]::GetTempPath()) "monir-kindle-modpack"
     $extractDir = Join-Path $tmpRoot ([IO.Path]::GetFileNameWithoutExtension($ZipName))
@@ -108,6 +147,7 @@ $groqOverride = Join-Path $repoRoot "koreader\overrides\assistant.koplugin\api_h
 if (Test-Path -LiteralPath $groqOverride) {
     Copy-Item -LiteralPath $groqOverride -Destination (Join-Path $pluginRoot "assistant.koplugin\api_handlers\groq.lua") -Force
 }
+Set-AssistantChatStyle (Join-Path $pluginRoot "assistant.koplugin")
 
 Set-LuaSettingLine $settingsPath "cre_header_author" "0"
 Set-LuaSettingLine $settingsPath "cre_header_battery_percent" "1"
