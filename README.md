@@ -16,6 +16,7 @@ This repo does not mirror jailbreak binaries, books, API keys, or copyrighted im
 - Game: KOReader `sudoku.koplugin` v1.3.0 installed.
 - Custom: `monirmode.koplugin`, cleaner reader header/footer settings, and a centered off-screen image.
 - Shortcuts: `Monir Mode > Ask Kindle AI` and `Monir Mode > Sudoku`.
+- KUAL launcher: `KUAL > Monir Apps > Ask Kindle AI` and `KUAL > Monir Apps > Sudoku`.
 
 ## Fast Reapply
 
@@ -50,6 +51,7 @@ You can paste multiple Groq keys into the hidden prompt. The Kindle config rotat
 - `koreader/plugins/monirmode.koplugin`: small custom KOReader menu.
 - `koreader/overrides/assistant.koplugin/api_handlers/groq.lua`: patched Groq handler for multi-key rotation.
 - `koreader/settings/settings.reader.lua.snippet`: settings we changed.
+- `kual/monirapps`: KUAL app-style launcher entries.
 - `scripts/install-extras.ps1`: installs our plugin, AI plugin, Sudoku plugin, and settings.
 - `scripts/configure-groq.ps1`: writes Assistant's Groq config after prompting for one or more keys.
 - `scripts/configure-openai.ps1`: writes Assistant's OpenAI config after prompting for a key.

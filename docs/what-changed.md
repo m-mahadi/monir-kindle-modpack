@@ -52,6 +52,14 @@ Added a small KOReader plugin:
 
 Why: the default KOReader menus are powerful but annoying. This gives one obvious AI app, one game shortcut, and one escape hatch.
 
+Added a KUAL extension:
+
+- `KUAL > Monir Apps > Ask Kindle AI`
+- `KUAL > Monir Apps > Sudoku`
+- `KUAL > Monir Apps > KOReader Shelf`
+
+Why: this gives an app-launcher style path from the Kindle library/KUAL screen, not just hidden KOReader menus.
+
 ## Off-Screen Image
 
 Generated a clean 600x800 grayscale image:

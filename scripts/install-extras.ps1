@@ -9,10 +9,14 @@ $ProgressPreference = "SilentlyContinue"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $drive = $KindleDrive.TrimEnd("\")
 $pluginRoot = Join-Path $drive "koreader\plugins"
+$extensionRoot = Join-Path $drive "extensions"
 $settingsPath = Join-Path $drive "koreader\settings.reader.lua"
 
 if (-not (Test-Path -LiteralPath $pluginRoot)) {
     throw "KOReader plugin folder not found at $pluginRoot"
+}
+if (-not (Test-Path -LiteralPath $extensionRoot)) {
+    throw "KUAL extensions folder not found at $extensionRoot"
 }
 if (-not (Test-Path -LiteralPath $settingsPath)) {
     throw "KOReader settings file not found at $settingsPath"
@@ -84,6 +88,15 @@ if (Test-Path -LiteralPath $monirDest) {
 }
 Copy-Item -LiteralPath $monirSource -Destination $monirDest -Recurse -Force
 
+$monirAppsSource = Join-Path $repoRoot "kual\monirapps"
+$monirAppsDest = Join-Path $extensionRoot "monirapps"
+if (Test-Path -LiteralPath $monirAppsSource) {
+    if (Test-Path -LiteralPath $monirAppsDest) {
+        Remove-Item -LiteralPath $monirAppsDest -Recurse -Force
+    }
+    Copy-Item -LiteralPath $monirAppsSource -Destination $monirAppsDest -Recurse -Force
+}
+
 $groqOverride = Join-Path $repoRoot "koreader\overrides\assistant.koplugin\api_handlers\groq.lua"
 if (Test-Path -LiteralPath $groqOverride) {
     Copy-Item -LiteralPath $groqOverride -Destination (Join-Path $pluginRoot "assistant.koplugin\api_handlers\groq.lua") -Force
@@ -118,5 +131,5 @@ if ($ScreensaverSource) {
     Copy-Item -LiteralPath $ScreensaverSource -Destination (Join-Path $screensaverDir "monir-offscreen.png") -Force
 }
 
-Write-Output "Installed Monir Mode, Assistant, Sudoku, and reader settings."
+Write-Output "Installed Monir Mode, Monir Apps, Assistant, Sudoku, and reader settings."
 Write-Output "Restart KOReader on the Kindle."

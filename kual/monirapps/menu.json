@@ -1,0 +1,33 @@
+{
+    "items": [
+        {
+            "name": "Monir Apps",
+            "priority": 0,
+            "items": [
+                {
+                    "name": "Ask Kindle AI",
+                    "priority": 1,
+                    "action": "./bin/ask-ai.sh",
+                    "status": false,
+                    "internal": "status Opening Kindle AI"
+                },
+                {
+                    "name": "Sudoku",
+                    "priority": 2,
+                    "action": "./bin/sudoku.sh",
+                    "status": false,
+                    "internal": "status Opening Sudoku"
+                },
+                {
+                    "name": "KOReader Shelf",
+                    "priority": 3,
+                    "action": "/mnt/us/koreader/koreader.sh",
+                    "params": "--kual --asap",
+                    "status": false,
+                    "internal": "status Opening KOReader"
+                }
+            ]
+        }
+    ]
+}
+
