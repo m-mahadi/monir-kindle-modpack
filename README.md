@@ -38,6 +38,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-openai.ps1 -KindleD
 
 These ask for an API key. A normal ChatGPT login/subscription is not the same thing as an API key.
 
+You can paste multiple Groq keys into the hidden prompt. The Kindle config rotates keys on each new request; if a streaming answer gets stuck, ask again and the next key is used.
+
 ## Repo Layout
 
 - `docs/what-changed.md`: exact changes made and why.
@@ -45,9 +47,10 @@ These ask for an API key. A normal ChatGPT login/subscription is not the same th
 - `docs/chatgpt.md`: why account-login ChatGPT is not the reliable Kindle path.
 - `docs/open-source.md`: upstream projects and licenses.
 - `koreader/plugins/monirmode.koplugin`: small custom KOReader menu.
+- `koreader/overrides/assistant.koplugin/api_handlers/groq.lua`: patched Groq handler for multi-key rotation.
 - `koreader/settings/settings.reader.lua.snippet`: settings we changed.
 - `scripts/install-extras.ps1`: installs our plugin, AI plugin, Sudoku plugin, and settings.
-- `scripts/configure-groq.ps1`: writes Assistant's Groq config after prompting for a key.
+- `scripts/configure-groq.ps1`: writes Assistant's Groq config after prompting for one or more keys.
 - `scripts/configure-openai.ps1`: writes Assistant's OpenAI config after prompting for a key.
 - `scripts/make-centered-screensaver.py`: turns a local image into a centered 600x800 e-ink screensaver.
 

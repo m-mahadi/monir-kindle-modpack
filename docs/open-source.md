@@ -24,3 +24,7 @@ The lazy and safer path is to download from upstream releases at install time:
 - This repo avoids mixing incompatible licenses.
 - The repo stays small.
 - No accidental redistribution of jailbreak binaries, books, or private data.
+
+## GPL-Derived Override
+
+`koreader/overrides/assistant.koplugin/api_handlers/groq.lua` is a small modified copy of Assistant's Groq handler. Treat that file as GPL-3.0-derived, matching the upstream Assistant plugin.

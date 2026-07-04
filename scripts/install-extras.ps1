@@ -50,10 +50,21 @@ function Install-ZipPlugin([string]$Url, [string]$ZipName, [string]$PluginName) 
     }
 
     $dest = Join-Path $pluginRoot $PluginName
+    $preservedConfig = $null
+    if ($PluginName -eq "assistant.koplugin") {
+        $configPath = Join-Path $dest "configuration.lua"
+        if (Test-Path -LiteralPath $configPath) {
+            $preservedConfig = Join-Path $tmpRoot "assistant-configuration.lua"
+            Copy-Item -LiteralPath $configPath -Destination $preservedConfig -Force
+        }
+    }
     if (Test-Path -LiteralPath $dest) {
         Remove-Item -LiteralPath $dest -Recurse -Force
     }
     Copy-Item -LiteralPath $source.FullName -Destination $dest -Recurse -Force
+    if ($preservedConfig) {
+        Copy-Item -LiteralPath $preservedConfig -Destination (Join-Path $dest "configuration.lua") -Force
+    }
 }
 
 Install-ZipPlugin `
@@ -72,6 +83,11 @@ if (Test-Path -LiteralPath $monirDest) {
     Remove-Item -LiteralPath $monirDest -Recurse -Force
 }
 Copy-Item -LiteralPath $monirSource -Destination $monirDest -Recurse -Force
+
+$groqOverride = Join-Path $repoRoot "koreader\overrides\assistant.koplugin\api_handlers\groq.lua"
+if (Test-Path -LiteralPath $groqOverride) {
+    Copy-Item -LiteralPath $groqOverride -Destination (Join-Path $pluginRoot "assistant.koplugin\api_handlers\groq.lua") -Force
+}
 
 Set-LuaSettingLine $settingsPath "cre_header_author" "0"
 Set-LuaSettingLine $settingsPath "cre_header_battery_percent" "1"

@@ -71,3 +71,23 @@ Installed:
 
 Why: both are KOReader plugins, so they fit the current setup without native binary drama.
 
+## Groq Rotation
+
+Patched Assistant's Groq handler so it can read `api_keys = { ... }`.
+
+- Streaming stays on.
+- Each new request uses the next key.
+- If a streaming answer gets stuck, retrying starts fresh with another key.
+- Non-streaming failures can try the next key immediately.
+
+Why: Groq keys can hit rate or quota limits. Rotating per request is simpler and less fragile than trying to rescue a half-open streaming response.
+
+## Kindle Personality
+
+Added a short system prompt:
+
+```text
+You are Kindle. Begin with "Hello, I am Kindle." Be warm, curious, concise, and reader-focused.
+```
+
+Why: gives the AI reader a little identity without making it annoying.

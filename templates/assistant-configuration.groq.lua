@@ -1,19 +1,29 @@
 local CONFIGURATION = {
-    provider = "openai_groq",
+    provider = "groq",
     provider_settings = {
-        openai_groq = {
+        groq = {
             default = true,
             visible = true,
             model = "__MODEL__",
             base_url = "https://api.groq.com/openai/v1/chat/completions",
-            api_key = "__GROQ_API_KEY__",
+            api_key = "__FIRST_GROQ_API_KEY__",
+            api_keys = {
+__GROQ_API_KEYS__
+            },
+            system_prompt = [[You are Kindle. Begin with "Hello, I am Kindle." Be warm, curious, concise, and reader-focused.]],
             additional_parameters = {
                 temperature = 0.7,
                 max_tokens = 2048,
+                stream = true,
             },
         },
+    },
+    features = {
+        system_prompt = [[You are Kindle. Begin with "Hello, I am Kindle." Be warm, curious, concise, and reader-focused.]],
+        render_markdown = true,
+        hide_long_highlights = true,
+        long_highlight_threshold = 500,
     },
 }
 
 return CONFIGURATION
-

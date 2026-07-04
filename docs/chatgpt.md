@@ -33,7 +33,9 @@ Groq is the better default for this Kindle because the Assistant plugin can use 
 powershell -ExecutionPolicy Bypass -File .\scripts\configure-groq.ps1 -KindleDrive F:
 ```
 
-The default model in the script is `openai/gpt-oss-20b`. Change it with:
+Paste one or more Groq keys into the hidden prompt, separated by spaces or commas.
+
+The default model in the script is `llama-3.3-70b-versatile`, matching the Assistant plugin's Groq sample. Change it with:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\configure-groq.ps1 -KindleDrive F: -Model "your-groq-model"
@@ -56,6 +58,18 @@ F:\koreader\plugins\assistant.koplugin\configuration.lua
 ```
 
 That file is plaintext because KOReader has to read it. Do not commit it.
+
+## Key Rotation And Personality
+
+The Groq handler in this repo rotates to a different key on each new request while keeping streaming on.
+
+If a streaming answer gets stuck because the current key is drained, ask again. The next request starts from scratch with the next key.
+
+The system prompt is intentionally short:
+
+```text
+You are Kindle. Begin with "Hello, I am Kindle." Be warm, curious, concise, and reader-focused.
+```
 
 ## Experimental ChatGPT Web Route
 
