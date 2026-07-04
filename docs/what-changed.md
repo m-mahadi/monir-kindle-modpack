@@ -44,20 +44,18 @@ Why: the top bar was noisy. The useful bits are "what book am I in, what time is
 Added a small KOReader plugin:
 
 - Ask Kindle AI
-- Sudoku
+- Tetris
 - Books shelf
 - Exit KOReader
 - Native Kindle documents
 - Help, I'm stuck
 
-Why: the default KOReader menus are powerful but annoying. This gives one obvious AI app, one game shortcut, and one escape hatch.
+Why: the default KOReader menus are powerful but annoying. This gives one obvious AI app, one proper game shortcut, and one escape hatch.
 
 Added a KUAL extension:
 
 - `KUAL > Monir Apps > Ask Kindle AI`
-- `KUAL > Monir Apps > Snake`
-- `KUAL > Monir Apps > Tic Tac Toe`
-- `KUAL > Monir Apps > Sudoku`
+- `KUAL > Monir Apps > Tetris`
 - `KUAL > Monir Apps > KOReader Shelf`
 
 Why: this gives an app-launcher style path from the Kindle library/KUAL screen, not just hidden KOReader menus.
@@ -74,14 +72,14 @@ Why: the first version kept the source photo gradient and looked off on e-ink.
 
 The actual image is not committed here because it came from a user-provided character image. The script is committed so the same transformation can be repeated from a local input.
 
-## AI And Game
+## AI And Tetris
 
 Installed:
 
 - `assistant.koplugin` v1.11 for AI reading help.
-- `sudoku.koplugin` v1.3.0 for a simple touch-friendly game.
+- Custom `tetris.koplugin` for a real falling-block game.
 
-Why: both are KOReader plugins, so they fit the current setup without native binary drama.
+Why: the early tiny dialog games felt cheap. The replacement uses KOReader's full-screen widget/drawing system, so it has a real board, score, line counter, next-piece indicator, pause/new/close buttons, rotate/drop controls, and automatic falling ticks.
 
 ## Groq Rotation
 

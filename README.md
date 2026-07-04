@@ -13,10 +13,10 @@ This repo does not mirror jailbreak binaries, books, API keys, or copyrighted im
 - OTA blocker: `renameotabin` KUAL extension.
 - Reader: KOReader v2026.03 Kindle build.
 - AI: KOReader `assistant.koplugin` v1.11 installed, ready for Groq or OpenAI API config.
-- Game: KOReader `sudoku.koplugin` v1.3.0 installed.
+- Game: custom KOReader `tetris.koplugin`, drawn with KOReader UI widgets for a proper e-ink game screen.
 - Custom: `monirmode.koplugin`, cleaner reader header/footer settings, and a centered off-screen image.
-- Shortcuts: `Monir Mode > Ask Kindle AI` and `Monir Mode > Sudoku`.
-- KUAL launcher: `KUAL > Monir Apps > Ask Kindle AI`, `Snake`, `Tic Tac Toe`, and `Sudoku`.
+- Shortcuts: `Monir Mode > Ask Kindle AI` and `Monir Mode > Tetris`.
+- KUAL launcher: `KUAL > Monir Apps > Ask Kindle AI`, `Tetris`, and `KOReader Shelf`.
 
 ## Fast Reapply
 
@@ -49,20 +49,20 @@ You can paste multiple Groq keys into the hidden prompt. The Kindle config rotat
 - `docs/chatgpt.md`: why account-login ChatGPT is not the reliable Kindle path.
 - `docs/open-source.md`: upstream projects and licenses.
 - `koreader/plugins/monirmode.koplugin`: small custom KOReader menu.
+- `koreader/plugins/tetris.koplugin`: touch-friendly falling-block game for KOReader.
 - `koreader/overrides/assistant.koplugin/api_handlers/groq.lua`: patched Groq handler for multi-key rotation.
 - `koreader/settings/settings.reader.lua.snippet`: settings we changed.
 - `kual/monirapps`: KUAL app-style launcher entries.
-- `scripts/install-extras.ps1`: installs our plugin, AI plugin, Sudoku plugin, and settings.
+- `scripts/install-extras.ps1`: installs our plugins, AI plugin, launcher, and settings.
 - `scripts/configure-groq.ps1`: writes Assistant's Groq config after prompting for one or more keys.
 - `scripts/configure-openai.ps1`: writes Assistant's OpenAI config after prompting for a key.
 - `scripts/make-centered-screensaver.py`: turns a local image into a centered 600x800 e-ink screensaver.
 
 ## Publish
 
-`gh` is not installed on this machine right now. To publish this exact repo later:
+GitHub CLI is installed on this machine, but it still needs authentication before the repo can be pushed:
 
 ```powershell
-winget install GitHub.cli
-gh auth login
-gh repo create monir-kindle-modpack --private --source . --push
+gh auth login -h github.com -p https -w
+gh repo create monir-kindle-modpack --public --source . --push
 ```

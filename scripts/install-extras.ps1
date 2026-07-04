@@ -76,10 +76,10 @@ Install-ZipPlugin `
     -ZipName "assistant.koplugin-v1.11.zip" `
     -PluginName "assistant.koplugin"
 
-Install-ZipPlugin `
-    -Url "https://github.com/omer-faruq/sudoku.koplugin/releases/download/v1.3.0/sudoku.koplugin.zip" `
-    -ZipName "sudoku.koplugin-v1.3.0.zip" `
-    -PluginName "sudoku.koplugin"
+$oldSudoku = Join-Path $pluginRoot "sudoku.koplugin"
+if (Test-Path -LiteralPath $oldSudoku) {
+    Remove-Item -LiteralPath $oldSudoku -Recurse -Force
+}
 
 $monirSource = Join-Path $repoRoot "koreader\plugins\monirmode.koplugin"
 $monirDest = Join-Path $pluginRoot "monirmode.koplugin"
@@ -87,6 +87,13 @@ if (Test-Path -LiteralPath $monirDest) {
     Remove-Item -LiteralPath $monirDest -Recurse -Force
 }
 Copy-Item -LiteralPath $monirSource -Destination $monirDest -Recurse -Force
+
+$tetrisSource = Join-Path $repoRoot "koreader\plugins\tetris.koplugin"
+$tetrisDest = Join-Path $pluginRoot "tetris.koplugin"
+if (Test-Path -LiteralPath $tetrisDest) {
+    Remove-Item -LiteralPath $tetrisDest -Recurse -Force
+}
+Copy-Item -LiteralPath $tetrisSource -Destination $tetrisDest -Recurse -Force
 
 $monirAppsSource = Join-Path $repoRoot "kual\monirapps"
 $monirAppsDest = Join-Path $extensionRoot "monirapps"
@@ -131,5 +138,5 @@ if ($ScreensaverSource) {
     Copy-Item -LiteralPath $ScreensaverSource -Destination (Join-Path $screensaverDir "monir-offscreen.png") -Force
 }
 
-Write-Output "Installed Monir Mode, Monir Apps, Assistant, Sudoku, and reader settings."
+Write-Output "Installed Monir Mode, Tetris, Monir Apps, Assistant, and reader settings."
 Write-Output "Restart KOReader on the Kindle."

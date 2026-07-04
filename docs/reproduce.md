@@ -45,8 +45,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-extras.ps1 -KindleDri
 This installs:
 
 - Monir Mode plugin.
+- Custom Tetris plugin.
 - Assistant plugin v1.11.
-- Sudoku plugin v1.3.0.
 - Cleaner reader header/footer settings.
 - Screensaver settings if you pass a local screensaver image.
 

@@ -8,7 +8,7 @@ The Kindle started as a locked-down Amazon reader. We turned it into a small e-i
 - KOReader
 - custom sleep image
 - AI reader powered by Groq
-- simple games
+- a proper Tetris-style game
 - OTA-update blocking
 - repo/docs so the setup is repeatable
 
@@ -66,25 +66,26 @@ The current personality prompt is:
 You are Kindle, a warm and concise reading companion. Answer directly; do not introduce yourself unless asked.
 ```
 
-## Games
+## Tetris
 
-Sudoku was installed as a real KOReader plugin.
+The first quick games were not good enough, so we removed them and kept one better game instead.
 
-Because Sudoku is not fun for everyone, we also added tiny built-in games to the Monir plugin:
+The final game is a custom KOReader plugin:
 
-- Snake
-- Tic Tac Toe
+- drawn board instead of ASCII text
+- score, lines, level, and next piece
+- automatic falling timer
+- rotate, left, right, down, and hard drop controls
+- pause, new game, and close buttons
 
-They use KOReader's own button dialog UI, so there is no extra game engine to install.
+It uses KOReader's own UI widgets and drawing API, so there is no separate native game engine to install.
 
 ## Launch Paths
 
 From KUAL:
 
 - `Monir Apps > Ask Kindle AI`
-- `Monir Apps > Snake`
-- `Monir Apps > Tic Tac Toe`
-- `Monir Apps > Sudoku`
+- `Monir Apps > Tetris`
 - `Monir Apps > KOReader Shelf`
 
 Inside KOReader:
@@ -92,9 +93,7 @@ Inside KOReader:
 - top edge menu
 - wrench / Tools
 - `Ask Kindle AI`
-- `Snake`
-- `Tic Tac Toe`
-- `Sudoku`
+- `Tetris`
 - `Monir Mode`
 
 ## Why The Repo Exists
@@ -108,4 +107,3 @@ The repo is not a dump of secret keys or copyrighted files. It is a repeatable g
 - links to upstream open-source releases
 
 Secrets stay on the Kindle only.
-

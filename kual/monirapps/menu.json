@@ -12,29 +12,15 @@
                     "internal": "status Opening Kindle AI"
                 },
                 {
-                    "name": "Sudoku",
-                    "priority": 4,
-                    "action": "./bin/sudoku.sh",
-                    "status": false,
-                    "internal": "status Opening Sudoku"
-                },
-                {
-                    "name": "Snake",
+                    "name": "Tetris",
                     "priority": 2,
-                    "action": "./bin/snake.sh",
+                    "action": "./bin/tetris.sh",
                     "status": false,
-                    "internal": "status Opening Snake"
-                },
-                {
-                    "name": "Tic Tac Toe",
-                    "priority": 3,
-                    "action": "./bin/tictactoe.sh",
-                    "status": false,
-                    "internal": "status Opening Tic Tac Toe"
+                    "internal": "status Opening Tetris"
                 },
                 {
                     "name": "KOReader Shelf",
-                    "priority": 5,
+                    "priority": 3,
                     "action": "/mnt/us/koreader/koreader.sh",
                     "params": "--kual --asap",
                     "status": false,

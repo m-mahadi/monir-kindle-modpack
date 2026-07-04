@@ -14,9 +14,9 @@ act 1 / setup: You show the normal Kindle and the frustration: locked down, bori
 
 catalyst: "What if this old Kindle could become my weird little reading computer?"
 
-act 2 / chase: USB cable, jailbreak guide, confusing menus, KOReader, AI plugin, games, custom sleep screen, things not showing up, fixing the menu.
+act 2 / chase: USB cable, jailbreak guide, confusing menus, KOReader, AI plugin, a bad first game attempt, replacing it with Tetris, custom sleep screen, things not showing up, fixing the menu.
 
-act 3 / resolution: KUAL opens, `Monir Apps` appears, AI answers, Snake opens, custom screen works.
+act 3 / resolution: KUAL opens, `Monir Apps` appears, AI answers, Tetris opens, custom screen works.
 
 humanize beat: Admit you got lost inside KOReader menus and had to make your own launcher because the default UI felt hostile.
 
@@ -52,13 +52,13 @@ AI:
 
 > The fun part was AI. I wanted ChatGPT on the Kindle, but the normal ChatGPT login is not realistic on this old browser. So instead I used KOReader's Assistant plugin with Groq API keys. Now the Kindle can answer questions, explain highlights, and act like a tiny AI reading companion.
 
-Games:
+Tetris:
 
-> Then I added games because obviously. Sudoku was already a plugin, but I do not understand Sudoku, so I added Snake and Tic Tac Toe with simple Kindle-friendly buttons.
+> Then I tried adding little games, and the first version was embarrassing. It looked like terminal text taped onto a Kindle. So I deleted the mini-game pile and made one proper thing: Tetris, with a real board, score, next piece, and buttons that make sense on e-ink.
 
 Resolution:
 
-> The final thing is this: from KUAL, I now have Monir Apps: Ask Kindle AI, Snake, Tic Tac Toe, Sudoku, and KOReader Shelf. This old Kindle is not just a Kindle anymore. It is my weird little e-ink computer.
+> The final thing is this: from KUAL, I now have Monir Apps: Ask Kindle AI, Tetris, and KOReader Shelf. This old Kindle is not just a Kindle anymore. It is my weird little e-ink computer.
 
 Close:
 
@@ -73,9 +73,8 @@ Close:
 - KOReader top menu
 - KUAL menu showing Monir Apps
 - Ask Kindle AI opening
-- Snake screen
+- Tetris screen
 - custom sleep screen
 - final desk shot
 
 reminder: shoot today, write in the edit, one straight line A to B.
-
