@@ -1,0 +1,73 @@
+# What Changed
+
+## Jailbreak And Base Tools
+
+1. Identified the Kindle as a 5.16.2.1.1 device from `system/version.txt`.
+2. Used WinterBreak2 because this firmware was in the supported range for that path.
+3. Used a temporary filler file to leave about 80 MB free, which helped the jailbreak trigger.
+4. Removed the filler and jailbreak payload after success.
+5. Installed Universal Hotfix so the jailbreak survives normal system behavior better.
+6. Installed KUAL/PEKI and MRPI so homebrew tools can be launched from the Kindle.
+7. Installed `renameotabin` to block OTA update binaries.
+
+## KOReader
+
+Installed KOReader v2026.03 and set it as the main reader surface.
+
+Changed the reader config so KOReader opens to a proper shelf:
+
+- `home_dir = "/mnt/us/Books"`
+- `lastdir = "/mnt/us/Books"`
+- `lock_home_folder = true`
+- `start_with = "filemanager"`
+
+Why: opening directly into a random book felt broken. A clean shelf feels closer to the native Kindle home flow.
+
+## Reader UI
+
+Simplified the top header:
+
+- Kept title, clock, battery, battery percent, and reading percent.
+- Removed author, page number, page count, and chapter marks.
+
+Made the footer less tiny:
+
+- Bold footer text.
+- Font size 16.
+- Wider progress bar.
+- Removed the default `KOReader` custom footer label.
+
+Why: the top bar was noisy. The useful bits are "what book am I in, what time is it, how much battery, how far am I."
+
+## Monir Mode
+
+Added a small KOReader plugin:
+
+- Books shelf
+- Exit KOReader
+- Native Kindle documents
+- Help, I'm stuck
+
+Why: the default KOReader menus are powerful but annoying. This gives one obvious escape hatch.
+
+## Off-Screen Image
+
+Generated a clean 600x800 grayscale image:
+
+- Plain light background.
+- Dark artwork centered.
+- No gradient/photo vignette.
+
+Why: the first version kept the source photo gradient and looked off on e-ink.
+
+The actual image is not committed here because it came from a user-provided character image. The script is committed so the same transformation can be repeated from a local input.
+
+## AI And Game
+
+Installed:
+
+- `assistant.koplugin` v1.11 for AI reading help.
+- `sudoku.koplugin` v1.3.0 for a simple touch-friendly game.
+
+Why: both are KOReader plugins, so they fit the current setup without native binary drama.
+

@@ -1,0 +1,106 @@
+param(
+    [string]$KindleDrive = "F:",
+    [string]$ScreensaverSource = ""
+)
+
+$ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$drive = $KindleDrive.TrimEnd("\")
+$pluginRoot = Join-Path $drive "koreader\plugins"
+$settingsPath = Join-Path $drive "koreader\settings.reader.lua"
+
+if (-not (Test-Path -LiteralPath $pluginRoot)) {
+    throw "KOReader plugin folder not found at $pluginRoot"
+}
+if (-not (Test-Path -LiteralPath $settingsPath)) {
+    throw "KOReader settings file not found at $settingsPath"
+}
+
+function Set-LuaSettingLine([string]$Path, [string]$Key, [string]$Value) {
+    $text = Get-Content -LiteralPath $Path -Raw
+    $pattern = "(?m)^\s+\[`"$([regex]::Escape($Key))`"\]\s*=.*,$"
+    $line = "    [`"$Key`"] = $Value,"
+    if ($text -notmatch $pattern) {
+        throw "Could not find setting $Key in $Path"
+    }
+    $text = [regex]::Replace($text, $pattern, $line)
+    Set-Content -LiteralPath $Path -Value $text -Encoding UTF8
+}
+
+function Install-ZipPlugin([string]$Url, [string]$ZipName, [string]$PluginName) {
+    $tmpRoot = Join-Path ([IO.Path]::GetTempPath()) "monir-kindle-modpack"
+    $extractDir = Join-Path $tmpRoot ([IO.Path]::GetFileNameWithoutExtension($ZipName))
+    $zipPath = Join-Path $tmpRoot $ZipName
+    New-Item -ItemType Directory -Force -Path $tmpRoot | Out-Null
+    if (Test-Path -LiteralPath $extractDir) {
+        Remove-Item -LiteralPath $extractDir -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path $extractDir | Out-Null
+
+    Invoke-WebRequest -Uri $Url -OutFile $zipPath
+    Expand-Archive -LiteralPath $zipPath -DestinationPath $extractDir -Force
+
+    $source = Get-ChildItem -LiteralPath $extractDir -Directory -Recurse |
+        Where-Object { $_.Name -eq $PluginName } |
+        Select-Object -First 1
+    if (-not $source) {
+        throw "Could not find $PluginName inside $ZipName"
+    }
+
+    $dest = Join-Path $pluginRoot $PluginName
+    if (Test-Path -LiteralPath $dest) {
+        Remove-Item -LiteralPath $dest -Recurse -Force
+    }
+    Copy-Item -LiteralPath $source.FullName -Destination $dest -Recurse -Force
+}
+
+Install-ZipPlugin `
+    -Url "https://github.com/omer-faruq/assistant.koplugin/releases/download/v1.11/assistant.koplugin-v1.11.zip" `
+    -ZipName "assistant.koplugin-v1.11.zip" `
+    -PluginName "assistant.koplugin"
+
+Install-ZipPlugin `
+    -Url "https://github.com/omer-faruq/sudoku.koplugin/releases/download/v1.3.0/sudoku.koplugin.zip" `
+    -ZipName "sudoku.koplugin-v1.3.0.zip" `
+    -PluginName "sudoku.koplugin"
+
+$monirSource = Join-Path $repoRoot "koreader\plugins\monirmode.koplugin"
+$monirDest = Join-Path $pluginRoot "monirmode.koplugin"
+if (Test-Path -LiteralPath $monirDest) {
+    Remove-Item -LiteralPath $monirDest -Recurse -Force
+}
+Copy-Item -LiteralPath $monirSource -Destination $monirDest -Recurse -Force
+
+Set-LuaSettingLine $settingsPath "cre_header_author" "0"
+Set-LuaSettingLine $settingsPath "cre_header_battery_percent" "1"
+Set-LuaSettingLine $settingsPath "cre_header_chapter_marks" "0"
+Set-LuaSettingLine $settingsPath "cre_header_page_count" "0"
+Set-LuaSettingLine $settingsPath "cre_header_page_number" "0"
+Set-LuaSettingLine $settingsPath "cre_header_reading_percent" "1"
+Set-LuaSettingLine $settingsPath "home_dir" '"/mnt/us/Books"'
+Set-LuaSettingLine $settingsPath "lastdir" '"/mnt/us/Books"'
+Set-LuaSettingLine $settingsPath "lock_home_folder" "true"
+Set-LuaSettingLine $settingsPath "progress_bar_min_width_pct" "35"
+Set-LuaSettingLine $settingsPath "reader_footer_custom_text" '""'
+Set-LuaSettingLine $settingsPath "reader_footer_custom_text_repetitions" '"0"'
+Set-LuaSettingLine $settingsPath "screensaver_dir" '"/mnt/us/koreader/screensavers"'
+Set-LuaSettingLine $settingsPath "screensaver_show_message" "false"
+Set-LuaSettingLine $settingsPath "screensaver_stretch_images" "false"
+Set-LuaSettingLine $settingsPath "screensaver_type" '"random_image"'
+Set-LuaSettingLine $settingsPath "start_with" '"filemanager"'
+Set-LuaSettingLine $settingsPath "text_font_bold" "true"
+Set-LuaSettingLine $settingsPath "text_font_size" "16"
+
+if ($ScreensaverSource) {
+    if (-not (Test-Path -LiteralPath $ScreensaverSource)) {
+        throw "Screensaver source not found: $ScreensaverSource"
+    }
+    $screensaverDir = Join-Path $drive "koreader\screensavers"
+    New-Item -ItemType Directory -Force -Path $screensaverDir | Out-Null
+    Copy-Item -LiteralPath $ScreensaverSource -Destination (Join-Path $screensaverDir "monir-offscreen.png") -Force
+}
+
+Write-Output "Installed Monir Mode, Assistant, Sudoku, and reader settings."
+Write-Output "Restart KOReader on the Kindle."

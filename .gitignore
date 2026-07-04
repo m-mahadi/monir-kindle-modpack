@@ -1,0 +1,14 @@
+*.azw
+*.azw2
+*.azw3
+*.bin
+*.epub
+*.mobi
+*.pdf
+*.zip
+*.log
+
+screensavers/
+secrets/
+work/
+
