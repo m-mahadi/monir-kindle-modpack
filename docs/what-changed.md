@@ -43,12 +43,14 @@ Why: the top bar was noisy. The useful bits are "what book am I in, what time is
 
 Added a small KOReader plugin:
 
+- Ask Kindle AI
+- Sudoku
 - Books shelf
 - Exit KOReader
 - Native Kindle documents
 - Help, I'm stuck
 
-Why: the default KOReader menus are powerful but annoying. This gives one obvious escape hatch.
+Why: the default KOReader menus are powerful but annoying. This gives one obvious AI app, one game shortcut, and one escape hatch.
 
 ## Off-Screen Image
 

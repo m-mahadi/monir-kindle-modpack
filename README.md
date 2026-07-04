@@ -15,6 +15,7 @@ This repo does not mirror jailbreak binaries, books, API keys, or copyrighted im
 - AI: KOReader `assistant.koplugin` v1.11 installed, ready for Groq or OpenAI API config.
 - Game: KOReader `sudoku.koplugin` v1.3.0 installed.
 - Custom: `monirmode.koplugin`, cleaner reader header/footer settings, and a centered off-screen image.
+- Shortcuts: `Monir Mode > Ask Kindle AI` and `Monir Mode > Sudoku`.
 
 ## Fast Reapply
 

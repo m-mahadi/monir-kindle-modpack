@@ -2,6 +2,7 @@ local InfoMessage = require("ui/widget/infomessage")
 local Event = require("ui/event")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
+local PluginLoader = require("pluginloader")
 local lfs = require("libs/libkoreader-lfs")
 local _ = require("gettext")
 
@@ -23,6 +24,20 @@ local function openFolder(ui, path)
     end
 end
 
+local function runPluginMethod(plugin_name, method_name, missing_text)
+    local plugin = PluginLoader:getPluginInstance(plugin_name)
+    if not plugin or not plugin[method_name] then
+        UIManager:show(InfoMessage:new{ text = missing_text })
+        return
+    end
+    local ok, err = pcall(function()
+        plugin[method_name](plugin)
+    end)
+    if not ok then
+        UIManager:show(InfoMessage:new{ text = tostring(err) })
+    end
+end
+
 function MonirMode:init()
     self.ui.menu:registerToMainMenu(self)
 end
@@ -32,6 +47,18 @@ function MonirMode:addToMainMenu(menu_items)
         text = _("Monir Mode"),
         sorting_hint = "more_tools",
         sub_item_table = {
+            {
+                text = _("Ask Kindle AI"),
+                callback = function()
+                    runPluginMethod("assistant", "onAskAIQuestion", _("AI Assistant is missing. Restart KOReader."))
+                end,
+            },
+            {
+                text = _("Sudoku"),
+                callback = function()
+                    runPluginMethod("sudoku", "showGame", _("Sudoku is missing. Restart KOReader."))
+                end,
+            },
             {
                 text = _("Books shelf"),
                 callback = function()
